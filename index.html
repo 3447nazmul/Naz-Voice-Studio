@@ -27,16 +27,16 @@
 <main class="wrap">
 
   <section class="card our-voice" id="our-voice-card" aria-labelledby="our-voice-heading">
-    <h2 id="our-voice-heading">আমাদের ভয়েস — এক ক্লিকে</h2>
-    <p class="muted">কৌতূহলী চ্যানেলের ন্যারেশন ভয়েস — <strong>Ludo</strong> (Gemini), আমাদের সেভ করা ডকুমেন্টারি স্টাইল (v9) সহ। এক ক্লিকেই Gemini + Ludo + সেটিংস বসে যাবে। তারপর শুধু নিচে লেখা পেস্ট করে <strong>Generate</strong> চাপলেই হবে।</p>
+    <h2 id="our-voice-heading">Ludo — এক ক্লিকে</h2>
+    <p class="muted">কৌতূহলী চ্যানেলের ন্যারেশন ভয়েস — <strong>Ludo</strong> (Gemini), সেভ করা ডকুমেন্টারি স্টাইল (v9) সহ। এক ক্লিকেই Gemini + Ludo + সেটিংস বসে যাবে। তারপর শুধু নিচে লেখা পেস্ট করে <strong>Generate</strong> চাপলেই হবে।</p>
     <div class="row">
-      <button type="button" class="btn btn-primary btn-large" id="use-our-voice">▶ আমাদের ভয়েস ব্যবহার করো — Ludo</button>
+      <button type="button" class="btn btn-primary btn-large" id="use-our-voice">▶ Ludo Now</button>
     </div>
     <p class="field-hint" id="our-voice-status">Gemini · gemini-3.8-flash-tts · Ludo — Confident and clear, low pitch · বাংলা ন্যারেশন</p>
   </section>
 
   <section class="card" id="provider-card" aria-labelledby="provider-heading">
-    <h2 id="provider-heading">1 &middot; Pick your AI voice provider</h2>
+    <h2 id="provider-heading"><span class="step-num">1</span>Pick your AI voice provider</h2>
     <p class="muted">Every provider works the same way: pick the company, pick a model, paste your API key, and it connects itself. Voice and model lists are fetched <strong>live</strong> from the provider whenever possible, so new voices appear automatically. Keys are stored <strong>only in this browser&rsquo;s localStorage</strong> and sent <strong>only to that provider&rsquo;s API</strong> — never uploaded anywhere else, never logged, never shared. You can connect several providers and switch between them any time.</p>
     <div class="provider-grid" id="provider-grid" role="radiogroup" aria-label="Voice providers"></div>
 
@@ -74,7 +74,7 @@
   </section>
 
   <section class="card" aria-labelledby="text-heading">
-    <h2 id="text-heading">2 &middot; Narration text</h2>
+    <h2 id="text-heading"><span class="step-num">2</span>Narration text</h2>
     <p class="muted">Paste your script verbatim. Style directions do <em>not</em> go in the text — the style is set below and applied by the API, never read aloud. Bengali and English both work.</p>
     <label class="sr-only" for="narration-text">Narration text</label>
     <textarea id="narration-text" rows="10" placeholder="ফেব্রুয়ারি ২০১৬। বৃহস্পতিবার। ঢাকায় রাত আটটা।&#10;&#10;Write or paste your narration here — one paragraph per line works best."></textarea>
@@ -90,7 +90,7 @@
   </section>
 
   <section class="card" aria-labelledby="voice-heading">
-    <h2 id="voice-heading">3 &middot; Voice &amp; settings</h2>
+    <h2 id="voice-heading"><span class="step-num">3</span>Voice &amp; settings</h2>
     <p class="muted" id="voice-section-note">Connect a provider above to see its voices.</p>
     <div id="voice-area" hidden>
       <div class="grid">
@@ -158,7 +158,7 @@
   </section>
 
   <section class="card" aria-labelledby="generate-heading">
-    <h2 id="generate-heading">4 &middot; Generate</h2>
+    <h2 id="generate-heading"><span class="step-num">4</span>Generate</h2>
     <p class="muted" id="generate-note">Connect a provider first.</p>
     <div class="row">
       <button type="button" class="btn btn-primary btn-large" id="generate" disabled>▶&nbsp; Generate voice</button>
