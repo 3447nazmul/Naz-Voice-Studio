@@ -28,9 +28,18 @@
 
   <section class="card our-voice" id="our-voice-card" aria-labelledby="our-voice-heading">
     <h2 id="our-voice-heading">Ludo — এক ক্লিকে</h2>
-    <p class="muted">কৌতূহলী চ্যানেলের ন্যারেশন ভয়েস — <strong>Ludo</strong> (Gemini), সেভ করা ডকুমেন্টারি স্টাইল (v9) সহ। এক ক্লিকেই Gemini + Ludo + সেটিংস বসে যাবে। তারপর শুধু নিচে লেখা পেস্ট করে <strong>Generate</strong> চাপলেই হবে।</p>
-    <div class="row">
-      <button type="button" class="btn btn-primary btn-large" id="use-our-voice">▶ Ludo Now</button>
+    <p class="muted">কৌতূহলী চ্যানেলের ন্যারেশন ভয়েস — <strong>Ludo</strong> (Gemini)। এক ক্লিকেই Gemini + Ludo + সেটিংস বসে যাবে। তারপর শুধু নিচে লেখা পেস্ট করে <strong>Generate</strong> চাপলেই হবে। লং আর শর্ট — দুইটার স্টাইলই নিচে লেখা আছে।</p>
+    <div class="preset-grid">
+      <div class="preset">
+        <h3>লং ভিডিও</h3>
+        <p class="preset-style">“natural human documentary narration, middle-aged male voice, deep and resonant, draw out the important and emotional words slightly, gentle elongation, speak the rest at a natural pace, varied rhythm, expressive intonation, a slight weight in the voice”</p>
+        <button type="button" class="btn btn-primary btn-large" id="use-our-voice">▶ Ludo Now</button>
+      </div>
+      <div class="preset">
+        <h3>শর্ট ভিডিও</h3>
+        <p class="preset-style">“Brisk, fast-paced documentary narration — speak noticeably quicker than a slow documentary pace, energetic and clear, short pauses only”</p>
+        <button type="button" class="btn btn-primary btn-large" id="use-short-voice">▶ Short Now</button>
+      </div>
     </div>
     <p class="field-hint" id="our-voice-status">Gemini · gemini-3.8-flash-tts · Ludo — Confident and clear, low pitch · বাংলা ন্যারেশন</p>
   </section>
@@ -121,6 +130,7 @@
           <select id="style-preset">
             <option value="" selected>Choose a preset… (fills in the style below)</option>
             <option value="documentary">Documentary narration — deep, measured, slight draw on key words (v9)</option>
+            <option value="shorts">Shorts — fast, brisk, short pauses (কৌতূহলী Short)</option>
             <option value="calm">Calm documentary — slow, warm, gentle emphasis</option>
             <option value="ai-studio">AI Studio “Narration” — commanding, dramatic pauses</option>
             <option value="plain">Plain — no style direction</option>

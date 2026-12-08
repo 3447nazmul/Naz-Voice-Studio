@@ -199,6 +199,38 @@ async function main() {
         await ctx.close();
       }
 
+      // ---------- Our Voice presets: Ludo Now (long) + Short Now ----------
+      {
+        const ctx = await browser.newContext();
+        const page = await ctx.newPage();
+        await installMocks(page);
+        await page.goto(BASE);
+        await page.waitForSelector("#use-our-voice");
+        const LONG_STYLE = "natural human documentary narration, middle-aged male voice, deep and resonant, draw out the important and emotional words slightly, gentle elongation, speak the rest at a natural pace, varied rhythm, expressive intonation, a slight weight in the voice";
+        const SHORT_STYLE = "Brisk, fast-paced documentary narration — speak noticeably quicker than a slow documentary pace, energetic and clear, short pauses only";
+        const cardText = await page.textContent("#our-voice-card");
+        check("Our Voice card shows both style texts", cardText.includes(LONG_STYLE) && cardText.includes(SHORT_STYLE));
+        check("Our Voice card has both preset buttons",
+          (await page.locator("#use-our-voice").count()) === 1 && (await page.locator("#use-short-voice").count()) === 1);
+        await page.click("#use-short-voice");
+        await page.waitForSelector("#voice-area:not([hidden])", { timeout: 10000 });
+        check("Short Now: Ludo selected, voice list shown",
+          (await page.inputValue("#voice")) === "Ludo" && (await page.isVisible("#voice-area")));
+        check("Short Now: fast style applied", (await page.inputValue("#setting-style")) === SHORT_STYLE,
+          await page.inputValue("#setting-style"));
+        check("Short Now: settings preview is exactly the fast style",
+          (await page.inputValue("#settings-preview")) === SHORT_STYLE);
+        await page.click("#use-our-voice");
+        await page.waitForFunction(() => document.querySelector("#setting-style") &&
+          document.querySelector("#setting-style").value.startsWith("natural human documentary"), { timeout: 10000 });
+        check("Ludo Now after Short: v9 style restored", (await page.inputValue("#setting-style")) === LONG_STYLE,
+          await page.inputValue("#setting-style"));
+        check("Ludo Now: settings preview is exactly the v9 style",
+          (await page.inputValue("#settings-preview")) === LONG_STYLE);
+        await page.screenshot({ path: join(SHOTS, "presets-desktop.png") });
+        await ctx.close();
+      }
+
       // ---------- ElevenLabs ----------
       {
         const ctx = await browser.newContext();

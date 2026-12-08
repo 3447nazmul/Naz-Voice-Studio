@@ -283,5 +283,23 @@
       "pitch": 0,
       "style": ""
     }
+  },
+  "presets": {
+    "gemini": {
+      "Ludo": {
+        "long": {
+          "description": "Long-video documentary narration (v9) — কৌতূহলী long videos",
+          "style": "natural human documentary narration, middle-aged male voice, deep and resonant, draw out the important and emotional words slightly, gentle elongation, speak the rest at a natural pace, varied rhythm, expressive intonation, a slight weight in the voice",
+          "pace": "natural",
+          "tone": ""
+        },
+        "short": {
+          "description": "Short-video fast narration — কৌতূহলী Shorts (41.5s for 99 words, user-confirmed 2026-12-08)",
+          "style": "Brisk, fast-paced documentary narration — speak noticeably quicker than a slow documentary pace, energetic and clear, short pauses only",
+          "pace": "natural",
+          "tone": ""
+        }
+      }
+    }
   }
 }

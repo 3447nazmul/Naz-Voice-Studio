@@ -71,10 +71,23 @@ paste its API key, and choose a voice in your language.
    video editor.
 
 **Our Voice — one click:** the card at the top of the page
-("আমাদের ভয়েস — এক ক্লিকে") picks Gemini + `gemini-3.8-flash-tts` +
-**Ludo** with the channel's saved documentary style (v9) in one click,
-and shows the voice list right away — no key needed just to see Ludo.
-Paste the Gemini key and Connect, then Generate.
+("Ludo — এক ক্লিকে") holds the channel's two saved Ludo presets, side by
+side, with their style text written out in the card itself. Both pick
+Gemini + `gemini-3.8-flash-tts` + **Ludo** in one click and show the voice
+list right away — no key needed just to see Ludo. Paste the Gemini key
+and Connect, then Generate.
+- **“▶ Ludo Now” (long videos)** — the saved documentary style (v9):
+  “natural human documentary narration, middle-aged male voice, deep and
+  resonant, draw out the important and emotional words slightly, gentle
+  elongation, speak the rest at a natural pace, varied rhythm, expressive
+  intonation, a slight weight in the voice”.
+- **“▶ Short Now” (Shorts)** — the user-confirmed fast style (41.5s for
+  99 words): “Brisk, fast-paced documentary narration — speak noticeably
+  quicker than a slow documentary pace, energetic and clear, short pauses
+  only”.
+Both styles are also stored durably in `voice-settings.json` under
+`presets.gemini.Ludo` (`long` / `short`); Ludo's per-voice default stays
+the long (v9) style.
 
 **Two providers need the local server:** Fish Audio and Microsoft Azure
 Speech cannot be called directly from a browser (Fish: CORS not verified;
@@ -423,7 +436,7 @@ Screenshots land in `tests/ui/shots/` (desktop 1280px + mobile 390px).
 | `providers-data.js` | Generated browser copy of `providers.json` (do not edit by hand) |
 | `styles.css` | UI styling |
 | `providers.json` | **The** provider registry: endpoints, models, limits, settings, bundled voices |
-| `voice-settings.json` | Per-voice settings (`{provider: {voice: {setting: value}}}`) — read by the CLI |
+| `voice-settings.json` | Per-voice settings (`{provider: {voice: {setting: value}}}`) — read by the CLI; also holds the Ludo presets under `presets.gemini.Ludo` (`long` / `short`) |
 | `naz_voice_studio.py` | CLI for terminal users and AI agents |
 | `server.py` | Local server + generic provider proxy |
 | `tools/sync-providers-data.py` | Regenerates `providers-data.js` from `providers.json` |

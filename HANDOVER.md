@@ -174,7 +174,10 @@ itself and is excluded from the repo by `.gitignore`.
   retries once.
 - **Per-voice settings:** each voice keeps its own saved settings, per
   provider. Ludo keeps the v9 documentary style. Switching voices or
-  providers never loses another voice's settings.
+  providers never loses another voice's settings. The top card also has
+  a second one-click preset, "Short Now", which pins Ludo's fast Short
+  style; both styles live in `voice-settings.json` under
+  `presets.gemini.Ludo` (`long` / `short`).
 - **Secrets:** never commit API keys, audio files (`.wav`/`.mp3`), or
   local state. `.gitignore` already excludes them, plus `node_modules/`,
   `__pycache__/`, `.env`, `server.log`, and `tests/ui/dl-*.wav`.

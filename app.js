@@ -43,7 +43,7 @@ const els = {};
 ["provider-grid", "connect-panel", "model", "model-hint", "region-field", "region",
  "api-key", "toggle-key", "connect", "forget-key", "key-status", "key-help",
  "proxy-banner", "proxy-banner-text", "proxy-command", "copy-proxy-command",
- "retry-proxy", "proxy-status", "use-our-voice", "our-voice-status",
+ "retry-proxy", "proxy-status", "use-our-voice", "use-short-voice", "our-voice-status",
  "narration-text", "char-count", "chunk-estimate", "preview-chunks",
  "clear-text", "chunk-preview", "voice-section-note", "voice-area",
  "voice", "voice-hint", "voice-search", "custom-voices-note", "custom-voice",
@@ -140,6 +140,7 @@ function customizedVoices(providerId) {
 /* ---------- Gemini style composition (kept from the Gemini-only UI) ---------- */
 const STYLES = {
   documentary: "natural human documentary narration, middle-aged male voice, deep and resonant, draw out the important and emotional words slightly, gentle elongation, speak the rest at a natural pace, varied rhythm, expressive intonation, a slight weight in the voice",
+  shorts: "Brisk, fast-paced documentary narration — speak noticeably quicker than a slow documentary pace, energetic and clear, short pauses only",
   calm: "calm, slow, warm documentary narration, measured pace, gentle emphasis, low energy",
   "ai-studio": "commanding, rich vocal modulation, dramatic pauses",
   plain: "",
@@ -710,15 +711,22 @@ function selectProvider(pid) {
   if (key) { els.apiKey.value = key; connect(true); }
 }
 
-/* ---------- Our Voice: one-click Ludo (the channel's saved voice) ---------- */
+/* ---------- Our Voice: one-click Ludo (the channel's saved voice) ----------
+ * Two presets, same voice (Gemini + gemini-3.8-flash-tts + Ludo) — only the
+ * style differs. Both pin Ludo's style explicitly, so clicking one preset
+ * after the other always lands on that preset's style (a Short click must
+ * not survive a later Ludo click, and vice versa). Pace stays "natural"
+ * for both, so the style actually sent is exactly the text shown in the
+ * card — no pace phrase appended. */
 const OUR_VOICE = { providerId: "gemini", modelId: "gemini-3.8-flash-tts", voiceName: "Ludo" };
-function useOurVoice() {
+function applyOurVoice(styleKey, statusText) {
   // Remember the choice first: selectProvider reads these back.
   lsSet("voice:" + OUR_VOICE.providerId, OUR_VOICE.voiceName);
   lsSet("model:" + OUR_VOICE.providerId, OUR_VOICE.modelId);
   selectProvider(OUR_VOICE.providerId);
   state.modelId = OUR_VOICE.modelId;
   renderConnectPanel();
+  setVoiceSettings(OUR_VOICE.providerId, OUR_VOICE.voiceName, { style: STYLES[styleKey], pace: "natural" });
   if (!state.connected) {
     // Show the bundled voices right away, so Ludo is visible even before
     // a key is connected. A saved key auto-connects inside selectProvider
@@ -730,13 +738,16 @@ function useOurVoice() {
       " voices (bundled list). Ludo is selected — paste your key above and Connect to fetch the live list.";
     els.voiceSource.textContent = "Bundled list — connect your key above to fetch the live list.";
     els.generate.disabled = true;
-    els.ourVoiceStatus.textContent = "Ludo বসানো হয়েছে — উপরে Gemini key পেস্ট করে Connect চাপো, তারপর নিচে লেখা দিয়ে Generate চাপো।";
+    els.ourVoiceStatus.textContent = statusText + " — উপরে Gemini key পেস্ট করে Connect চাপো, তারপর নিচে লেখা দিয়ে Generate চাপো।";
   } else {
-    els.ourVoiceStatus.textContent = "Ludo বসানো হয়েছে — নিচে লেখা পেস্ট করে Generate চাপো।";
+    refreshVoicePanel();
+    els.ourVoiceStatus.textContent = statusText + " — নিচে লেখা পেস্ট করে Generate চাপো।";
   }
   els.narrationText.scrollIntoView({ behavior: "smooth", block: "center" });
   els.narrationText.focus({ preventScroll: true });
 }
+function useOurVoice() { applyOurVoice("documentary", "Ludo (লং) বসানো হয়েছে"); }
+function useShortVoice() { applyOurVoice("shorts", "শর্ট ভয়েস বসানো হয়েছে"); }
 
 function renderConnectPanel() {
   const provider = currentProvider();
@@ -1305,6 +1316,7 @@ els.toggleKey.addEventListener("click", () => {
 });
 els.connect.addEventListener("click", () => connect(false));
 els.useOurVoice.addEventListener("click", useOurVoice);
+els.useShortVoice.addEventListener("click", useShortVoice);
 els.forgetKey.addEventListener("click", () => {
   const keys = savedKeys(); delete keys[state.providerId]; saveKeys(keys);
   els.apiKey.value = "";
