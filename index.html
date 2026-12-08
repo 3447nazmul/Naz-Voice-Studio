@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naz Voice Studio — Free narration voice generator</title>
+<meta name="description" content="Turn narration text into natural voice with the AI voice API of your choice. Pick a provider, paste your key, pick a voice — no install, no billing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <div>
+        <h1>Naz Voice Studio</h1>
+        <p class="tagline">Narration voice, from text — with the AI voice API you choose.</p>
+      </div>
+    </div>
+    <p class="header-note">No install &middot; No billing &middot; Pick a provider, paste your key, pick a voice. Your key never leaves your browser except to that provider&rsquo;s API — or to the local server on your own machine, for the providers that need it.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="provider-card" aria-labelledby="provider-heading">
+    <h2 id="provider-heading">1 &middot; Pick your AI voice provider</h2>
+    <p class="muted">Every provider works the same way: pick the company, pick a model, paste your API key, and it connects itself. Voice and model lists are fetched <strong>live</strong> from the provider whenever possible, so new voices appear automatically. Keys are stored <strong>only in this browser&rsquo;s localStorage</strong> and sent <strong>only to that provider&rsquo;s API</strong> — never uploaded anywhere else, never logged, never shared. You can connect several providers and switch between them any time.</p>
+    <div class="provider-grid" id="provider-grid" role="radiogroup" aria-label="Voice providers"></div>
+
+    <div class="connect-panel" id="connect-panel" hidden>
+      <div class="grid">
+        <div class="field">
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <p class="field-hint" id="model-hint"></p>
+        </div>
+        <div class="field" id="region-field" hidden>
+          <label for="region">Azure region</label>
+          <select id="region"></select>
+          <p class="field-hint">Must match the region of your Speech resource.</p>
+        </div>
+      </div>
+      <div class="key-row">
+        <label class="sr-only" for="api-key">API key</label>
+        <input type="password" id="api-key" placeholder="Paste your API key here" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn btn-secondary" id="toggle-key">Show</button>
+        <button type="button" class="btn btn-primary" id="connect">Connect</button>
+        <button type="button" class="btn btn-ghost" id="forget-key">Forget</button>
+      </div>
+      <p class="key-status" id="key-status" role="status">Pick a provider above, then paste its key.</p>
+      <p class="field-hint" id="key-help"></p>
+      <div class="proxy-banner" id="proxy-banner" hidden>
+        <strong>This provider needs the local server.</strong>
+        <span id="proxy-banner-text">Its API does not accept direct browser calls, so the request goes through the tiny server in this folder instead.</span>
+        <code id="proxy-command">python3 server.py</code>
+        <button type="button" class="btn btn-secondary" id="copy-proxy-command">Copy command</button>
+        <button type="button" class="btn btn-ghost" id="retry-proxy">Check again</button>
+        <span class="proxy-status" id="proxy-status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="text-heading">
+    <h2 id="text-heading">2 &middot; Narration text</h2>
+    <p class="muted">Paste your script verbatim. Style directions do <em>not</em> go in the text — the style is set below and applied by the API, never read aloud. Bengali and English both work.</p>
+    <label class="sr-only" for="narration-text">Narration text</label>
+    <textarea id="narration-text" rows="10" placeholder="ফেব্রুয়ারি ২০১৬। বৃহস্পতিবার। ঢাকায় রাত আটটা।&#10;&#10;Write or paste your narration here — one paragraph per line works best."></textarea>
+    <div class="text-meta">
+      <span id="char-count">0 characters</span>
+      <span id="chunk-estimate"></span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-secondary" id="preview-chunks">Preview chunks</button>
+      <button type="button" class="btn btn-ghost" id="clear-text">Clear text</button>
+    </div>
+    <div id="chunk-preview" class="chunk-preview" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="voice-heading">
+    <h2 id="voice-heading">3 &middot; Voice &amp; settings</h2>
+    <p class="muted" id="voice-section-note">Connect a provider above to see its voices.</p>
+    <div id="voice-area" hidden>
+      <div class="grid">
+        <div class="field">
+          <label for="voice">Voice</label>
+          <select id="voice"></select>
+          <p class="field-hint" id="voice-hint"></p>
+          <label for="voice-search" class="sr-only">Search voices</label>
+          <input type="text" id="voice-search" placeholder="Search voices…" hidden>
+          <p class="field-hint" id="custom-voices-note"></p>
+          <label for="custom-voice" class="sr-only">Custom voice name</label>
+          <input type="text" id="custom-voice" placeholder="Or type any voice name, e.g. Arlo" hidden>
+        </div>
+        <div class="field">
+          <label for="voice-source">Voice list</label>
+          <p class="field-hint" id="voice-source"></p>
+          <button type="button" class="btn btn-secondary" id="refresh-voices">Refresh voice list</button>
+        </div>
+      </div>
+      <div class="voice-settings" aria-labelledby="voice-settings-heading">
+        <div class="voice-settings-head">
+          <h3 id="voice-settings-heading">Settings — <span id="voice-settings-name">Ludo</span></h3>
+          <span class="voice-badge" id="voice-badge" hidden>Custom</span>
+        </div>
+        <p class="muted" id="voice-settings-desc"></p>
+        <div class="field" id="style-preset-field" hidden>
+          <label for="style-preset">Apply a style preset to this voice</label>
+          <select id="style-preset">
+            <option value="" selected>Choose a preset… (fills in the style below)</option>
+            <option value="documentary">Documentary narration — deep, measured, slight draw on key words (v9)</option>
+            <option value="calm">Calm documentary — slow, warm, gentle emphasis</option>
+            <option value="ai-studio">AI Studio “Narration” — commanding, dramatic pauses</option>
+            <option value="plain">Plain — no style direction</option>
+            <option value="energetic">Energetic — fast, excited, lively</option>
+            <option value="solemn">Slow &amp; solemn — very slow, long pauses</option>
+          </select>
+        </div>
+        <div id="dynamic-settings"></div>
+        <div class="field">
+          <label for="settings-preview">Settings actually sent to the API for this voice</label>
+          <textarea id="settings-preview" rows="3" readonly></textarea>
+          <p class="field-hint" id="settings-preview-hint"></p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-secondary" id="reset-voice">Reset this voice to default</button>
+          <button type="button" class="btn btn-ghost" id="reset-all-voices">Reset all voices for this provider</button>
+        </div>
+      </div>
+    </div>
+    <details class="advanced">
+      <summary>Advanced options</summary>
+      <div class="grid">
+        <div class="field">
+          <label for="max-chars">Max characters per API call</label>
+          <input type="number" id="max-chars" value="1500" min="200" max="10000" step="100">
+          <p class="field-hint" id="max-chars-hint">Long text is split at sentence ends, never mid-sentence. Capped at this model&rsquo;s limit.</p>
+        </div>
+        <div class="field">
+          <label for="gap">Silence between chunks (seconds)</label>
+          <input type="number" id="gap" value="0.5" min="0" max="3" step="0.1">
+          <p class="field-hint">A short breath between blocks in the combined file.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="generate-heading">
+    <h2 id="generate-heading">4 &middot; Generate</h2>
+    <p class="muted" id="generate-note">Connect a provider first.</p>
+    <div class="row">
+      <button type="button" class="btn btn-primary btn-large" id="generate" disabled>▶&nbsp; Generate voice</button>
+      <button type="button" class="btn btn-ghost" id="stop" disabled>Stop</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <ol id="chunk-list" class="chunk-list"></ol>
+    <div class="row" id="download-row" hidden>
+      <button type="button" class="btn btn-primary" id="download-combined">⬇&nbsp; Download combined WAV</button>
+      <span class="muted" id="total-duration"></span>
+    </div>
+  </section>
+
+  <section class="card notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Good to know</h2>
+    <ul>
+      <li><strong>AI Studio first:</strong> for bulk voice work, the AI Studio web UI (<a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener">Generate Speech</a>) has a higher limit — prefer it when it works. Use this tool / the API when AI Studio has a problem.</li>
+      <li><strong>Privacy:</strong> your keys live only in this browser. Your text goes to the provider you picked — and to the local server on your own machine for the providers that need it — and nowhere else.</li>
+      <li><strong>Output:</strong> one mono 16-bit WAV at the provider&rsquo;s sample rate (usually 24&nbsp;kHz) — ready for any video editor.</li>
+      <li><strong>For AI agents &amp; terminal users:</strong> the same engine ships as a CLI — see <code>naz_voice_studio.py --help</code> and the README for the exact API contract per provider.</li>
+      <li><strong>Updating:</strong> providers and models live in one file, <code>providers.json</code>. Edit it, run <code>python3 tools/sync-providers-data.py</code>, and the UI and CLI both pick up the change.</li>
+    </ul>
+  </section>
+
+  <section class="card about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <p>Naz Voice Studio is a free, local-first narration tool: your text, your API key, your audio — no account, no upload, no server in between. It was built for documentary makers who need a steady, human-sounding voice for Bengali and English narration, and for AI agents that need to generate speech from a script.</p>
+    <p class="about-links">
+      <a href="https://nazneurallabs.dev" target="_blank" rel="noopener">nazneurallabs.dev</a>
+      <a href="mailto:nazneurallabs@gmail.com">nazneurallabs@gmail.com</a>
+      <a href="https://github.com/3447nazmul" target="_blank" rel="noopener">GitHub: 3447nazmul</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="brand-line">Developed by Naz Neural Labs</p>
+    <p><a href="https://nazneurallabs.dev" target="_blank" rel="noopener">nazneurallabs.dev</a> &middot; <a href="mailto:nazneurallabs@gmail.com">nazneurallabs@gmail.com</a> &middot; <a href="https://github.com/3447nazmul" target="_blank" rel="noopener">github.com/3447nazmul</a></p>
+    <p>Naz Voice Studio &middot; MIT licensed</p>
+  </div>
+</footer>
+
+<script src="providers-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

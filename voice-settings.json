@@ -1,0 +1,287 @@
+{
+  "gemini": {
+    "Ludo": {
+      "description": "Confident and clear, low pitch",
+      "style": "natural human documentary narration, middle-aged male voice, deep and resonant, draw out the important and emotional words slightly, gentle elongation, speak the rest at a natural pace, varied rhythm, expressive intonation, a slight weight in the voice",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Achernar": {
+      "description": "Soft",
+      "style": "soft, gentle documentary narration, quiet calm delivery, warm soothing tone, gentle emphasis",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Achird": {
+      "description": "Friendly",
+      "style": "friendly documentary narration, warm approachable delivery, conversational tone, clear and inviting",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Algenib": {
+      "description": "Gravelly",
+      "style": "documentary narration with a gravelly textured voice, steady delivery, low resonant tone, calm authority",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Algieba": {
+      "description": "Smooth",
+      "style": "smooth documentary narration, fluid effortless delivery, polished calm tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Alnilam": {
+      "description": "Firm",
+      "style": "firm documentary narration, steady confident delivery, clear decisive tone, strong emphasis on key facts",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Aoede": {
+      "description": "Breezy",
+      "style": "breezy documentary narration, light effortless delivery, fresh airy tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Autonoe": {
+      "description": "Bright",
+      "style": "bright documentary narration, clear lively delivery, crisp articulate tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Callirrhoe": {
+      "description": "Easy-going",
+      "style": "easy-going documentary narration, relaxed conversational delivery, warm approachable tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Charon": {
+      "description": "Informative",
+      "style": "informative documentary narration, clear precise delivery, neutral authoritative tone, emphasis on facts",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Despina": {
+      "description": "Smooth",
+      "style": "smooth documentary narration, fluid effortless delivery, calm polished tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Enceladus": {
+      "description": "Breathy",
+      "style": "documentary narration with a soft breathy voice, gentle intimate delivery, quiet warm tone",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Erinome": {
+      "description": "Clear",
+      "style": "clear documentary narration, crisp articulate delivery, clean precise tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Fenrir": {
+      "description": "Excitable",
+      "style": "lively documentary narration, excitable energetic delivery, animated intonation, enthusiasm",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Gacrux": {
+      "description": "Mature",
+      "style": "mature documentary narration, seasoned authoritative delivery, deep calm gravitas",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Iapetus": {
+      "description": "Clear",
+      "style": "clear documentary narration, precise articulate delivery, calm steady tone, trustworthy and transparent",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Kore": {
+      "description": "Firm",
+      "style": "firm documentary narration, steady resolute delivery, clear confident tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Laomedeia": {
+      "description": "Upbeat",
+      "style": "upbeat documentary narration, bright cheerful delivery, positive energetic tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Leda": {
+      "description": "Youthful",
+      "style": "youthful documentary narration, fresh bright delivery, clear energetic tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Orus": {
+      "description": "Firm",
+      "style": "firm documentary narration, steady confident delivery, decisive clear tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Puck": {
+      "description": "Upbeat",
+      "style": "upbeat documentary narration, playful lively delivery, bright animated tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Pulcherrima": {
+      "description": "Forward",
+      "style": "forward documentary narration, direct confident delivery, clear assertive tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Rasalgethi": {
+      "description": "Informative",
+      "style": "informative documentary narration, clear knowledgeable delivery, precise emphasis on facts",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Sadachbia": {
+      "description": "Lively",
+      "style": "lively documentary narration, animated expressive delivery, warm enthusiastic tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Sadaltager": {
+      "description": "Knowledgeable",
+      "style": "knowledgeable documentary narration, wise measured delivery, calm authoritative tone, emphasis on insight",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Schedar": {
+      "description": "Even",
+      "style": "even documentary narration, balanced steady delivery, calm neutral tone",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Sulafat": {
+      "description": "Warm",
+      "style": "warm documentary narration, gentle inviting delivery, rich warm tone",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Umbriel": {
+      "description": "Easy-going",
+      "style": "easy-going documentary narration, relaxed conversational delivery, calm friendly tone",
+      "pace": "natural",
+      "tone": ""
+    },
+    "Vindemiatrix": {
+      "description": "Gentle",
+      "style": "gentle documentary narration, soft kind delivery, calm soothing tone",
+      "pace": "slow",
+      "tone": ""
+    },
+    "Zephyr": {
+      "description": "Bright",
+      "style": "bright documentary narration, clear fresh delivery, crisp cheerful tone",
+      "pace": "fast",
+      "tone": ""
+    },
+    "Zubenelgenubi": {
+      "description": "Casual",
+      "style": "casual documentary narration, relaxed conversational delivery, friendly informal tone",
+      "pace": "natural",
+      "tone": ""
+    }
+  },
+  "elevenlabs": {
+    "George": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "speed": 1,
+      "use_speaker_boost": true,
+      "language_code": ""
+    },
+    "Sarah": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "speed": 1,
+      "use_speaker_boost": true,
+      "language_code": ""
+    },
+    "Daniel": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0,
+      "speed": 1,
+      "use_speaker_boost": true,
+      "language_code": ""
+    }
+  },
+  "fish": {},
+  "murf": {
+    "Debarati": {
+      "rate": 0,
+      "pitch": 0,
+      "volume": 0,
+      "style": "Conversational",
+      "style_custom": ""
+    },
+    "Subhankar": {
+      "rate": 0,
+      "pitch": 0,
+      "volume": 0,
+      "style": "Conversational",
+      "style_custom": ""
+    }
+  },
+  "speechify": {
+    "Ritwik": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "Tiyasha": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "Laboni": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "George": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "Henry": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "Carly": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    },
+    "Sabrina": {
+      "rate": "x-slow",
+      "pitch": 0,
+      "language": "bn"
+    }
+  },
+  "azure": {
+    "Nabanita": {
+      "rate": 0,
+      "pitch": 0,
+      "style": ""
+    },
+    "Pradeep": {
+      "rate": 0,
+      "pitch": 0,
+      "style": ""
+    },
+    "Tanishaa": {
+      "rate": 0,
+      "pitch": 0,
+      "style": ""
+    }
+  }
+}
