@@ -70,6 +70,12 @@ paste its API key, and choose a voice in your language.
    WAV at the provider's sample rate (usually 24 kHz), ready for any
    video editor.
 
+**Our Voice — one click:** the card at the top of the page
+("আমাদের ভয়েস — এক ক্লিকে") picks Gemini + `gemini-3.8-flash-tts` +
+**Ludo** with the channel's saved documentary style (v9) in one click,
+and shows the voice list right away — no key needed just to see Ludo.
+Paste the Gemini key and Connect, then Generate.
+
 **Two providers need the local server:** Fish Audio and Microsoft Azure
 Speech cannot be called directly from a browser (Fish: CORS not verified;
 Azure: REST synthesis from a browser is not documented). For those, the

@@ -43,7 +43,7 @@ const els = {};
 ["provider-grid", "connect-panel", "model", "model-hint", "region-field", "region",
  "api-key", "toggle-key", "connect", "forget-key", "key-status", "key-help",
  "proxy-banner", "proxy-banner-text", "proxy-command", "copy-proxy-command",
- "retry-proxy", "proxy-status",
+ "retry-proxy", "proxy-status", "use-our-voice", "our-voice-status",
  "narration-text", "char-count", "chunk-estimate", "preview-chunks",
  "clear-text", "chunk-preview", "voice-section-note", "voice-area",
  "voice", "voice-hint", "voice-search", "custom-voices-note", "custom-voice",
@@ -710,10 +710,37 @@ function selectProvider(pid) {
   if (key) { els.apiKey.value = key; connect(true); }
 }
 
+/* ---------- Our Voice: one-click Ludo (the channel's saved voice) ---------- */
+const OUR_VOICE = { providerId: "gemini", modelId: "gemini-3.8-flash-tts", voiceName: "Ludo" };
+function useOurVoice() {
+  // Remember the choice first: selectProvider reads these back.
+  lsSet("voice:" + OUR_VOICE.providerId, OUR_VOICE.voiceName);
+  lsSet("model:" + OUR_VOICE.providerId, OUR_VOICE.modelId);
+  selectProvider(OUR_VOICE.providerId);
+  state.modelId = OUR_VOICE.modelId;
+  renderConnectPanel();
+  if (!state.connected) {
+    // Show the bundled voices right away, so Ludo is visible even before
+    // a key is connected. A saved key auto-connects inside selectProvider
+    // and replaces this with the live list (Ludo stays selected).
+    state.voices = bundledVoices(currentProvider(), state.modelId);
+    state.liveVoices = false;
+    renderVoiceArea();
+    els.voiceSectionNote.textContent = currentProvider().name + " — " + state.voices.length +
+      " voices (bundled list). Ludo is selected — paste your key above and Connect to fetch the live list.";
+    els.voiceSource.textContent = "Bundled list — connect your key above to fetch the live list.";
+    els.generate.disabled = true;
+    els.ourVoiceStatus.textContent = "Ludo বসানো হয়েছে — উপরে Gemini key পেস্ট করে Connect চাপো, তারপর নিচে লেখা দিয়ে Generate চাপো।";
+  } else {
+    els.ourVoiceStatus.textContent = "Ludo বসানো হয়েছে — নিচে লেখা পেস্ট করে Generate চাপো।";
+  }
+  els.narrationText.scrollIntoView({ behavior: "smooth", block: "center" });
+  els.narrationText.focus({ preventScroll: true });
+}
+
 function renderConnectPanel() {
   const provider = currentProvider();
-  const model = currentModel();
-  // Model dropdown
+  const model = currentModel();  // Model dropdown
   els.model.innerHTML = "";
   for (const m of provider.models || []) {
     const opt = document.createElement("option");
@@ -1277,6 +1304,7 @@ els.toggleKey.addEventListener("click", () => {
   els.toggleKey.textContent = show ? "Hide" : "Show";
 });
 els.connect.addEventListener("click", () => connect(false));
+els.useOurVoice.addEventListener("click", useOurVoice);
 els.forgetKey.addEventListener("click", () => {
   const keys = savedKeys(); delete keys[state.providerId]; saveKeys(keys);
   els.apiKey.value = "";

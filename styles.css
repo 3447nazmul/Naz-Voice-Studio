@@ -17,6 +17,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -172,6 +173,15 @@ textarea { resize: vertical; font-family: var(--font-bn); line-height: 1.7; }
 .site-footer a { font-weight: 600; }
 .site-footer .brand-line { font-size: 15px; color: var(--ink); font-weight: 700; margin: 0 0 6px; }
 .site-footer p { margin: 4px 0; }
+
+/* ---------- Our Voice (one-click Ludo) ---------- */
+.our-voice {
+  border: 2px solid var(--accent);
+  background: linear-gradient(180deg, var(--accent-soft), #fff 70%);
+}
+.our-voice h2 { font-size: 20px; }
+.our-voice .btn-large { margin-top: 2px; }
+#our-voice-status { margin-top: 10px; }
 
 /* ---------- Provider picker ---------- */
 .provider-grid {
