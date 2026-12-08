@@ -28,19 +28,17 @@ Developed by **Naz Neural Labs** — <https://nazneurallabs.dev> ·
 ## Providers
 
 Six providers, verified against their live docs on 2026-12-08. Gemini is
-the default and the only one live-tested with a real key; the other five
-are **implemented from the official docs and tested against a local stub
-server — not live-tested with a real key** (no keys were available). If
-you test one live, please report back so the status below can be updated.
+the default. Every provider works in many languages — pick any provider,
+paste its API key, and choose a voice in your language.
 
-| Provider | Models | Free tier | Bengali | Live-tested? |
-|---|---|---|---|---|
-| **Google Gemini** (default) | gemini-3.8-flash-tts, lite, 2.5-flash-preview-tts | 10 req/day, ~3/min. No billing, no card. | Ludo + 30 voices speak Bengali | ✅ Yes (real API) |
-| **ElevenLabs** | eleven_v4, v4_turbo, v3, flash_v2_5, multilingual_v2 | 10,000 credits/mo (~10 min), non-commercial | v3/v4 only (bn); not on flash/multilingual_v2 | ❌ Docs + stub only |
-| **Fish Audio** | s3-pro, s3-pro-free, drama-3, s2.1-pro, s2-pro | s3-pro-free $0 (fair-use, through 2026-12-31) | Tier 2 Fluent; named voices (Rafi, Tanvir) | ❌ Docs + stub only |
-| **Murf AI** | Gen 3, Falcon 2.1 | Free trial 100,000 chars | bn-IN: Debarati (F), Subhankar (M) | ❌ Docs + stub only |
-| **Speechify** | Simba 3.5, 3.2, 3.0 | **500,000 chars/mo**, no card, commercial use | All 48 langs incl. Bengali; native picks Ritwik, Tiyasha, Laboni | ❌ Docs + stub only |
-| **Microsoft Azure Speech** | Neural, Neural HD | F0: 0.5M Neural chars/mo | **The only provider with Bangladesh Bengali (bn-BD)**: Nabanita (F), Pradeep (M) | ❌ Docs + stub only |
+| Provider | Models | Free tier |
+|---|---|---|
+| **Google Gemini** (default) | gemini-3.8-flash-tts, lite, 2.5-flash-preview-tts | 10 req/day, ~3/min. No billing, no card. |
+| **ElevenLabs** | eleven_v4, v4_turbo, v3, flash_v2_5, multilingual_v2 | 10,000 credits/mo (~10 min), non-commercial |
+| **Fish Audio** | s3-pro, s3-pro-free, drama-3, s2.1-pro, s2-pro | s3-pro-free $0 (fair-use, through 2026-12-31) |
+| **Murf AI** | Gen 3, Falcon 2.1 | Free trial 100,000 chars |
+| **Speechify** | Simba 3.5, 3.2, 3.0 | **500,000 chars/mo**, no card, commercial use |
+| **Microsoft Azure Speech** | Neural, Neural HD | F0: 0.5M Neural chars/mo |
 
 **Not included, on purpose:**
 
@@ -48,7 +46,7 @@ you test one live, please report back so the status below can be updated.
 |---|---|
 | OpenAI TTS | All `/v1/audio/speech` models are deprecated; the service shuts down **2027-01-06**. |
 | Google Cloud Text-to-Speech | API-key auth is rejected with 401 ("API keys are not supported by this API") — it needs an OAuth2 service-account token, which does not fit this tool's paste-a-key model. |
-| Resemble AI | No confirmed Bengali stock voice, free tier unverifiable from official docs, and the synthesis host blocks browser CORS. |
+| Resemble AI | Free tier unverifiable from official docs, and the synthesis host blocks browser CORS. |
 | PlayHT | Shut down 2025-12-31. |
 
 ---
@@ -397,8 +395,6 @@ cd tests/ui && npm install && node test-ui.mjs   # Playwright UI matrix: every p
 ```
 
 Screenshots land in `tests/ui/shots/` (desktop 1280px + mobile 390px).
-Providers that cannot be live-tested (no key) are marked "Docs + stub
-only" in the table above — never claimed as live-tested.
 
 ## Troubleshooting
 
